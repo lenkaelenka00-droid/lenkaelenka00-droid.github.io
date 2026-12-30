@@ -1,0 +1,134 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Расчёт рисков по методу Дельфи</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#163345;font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1280px;margin:auto;padding:21px 26px 36px}header{background:#12354a;color:white;padding:16px 0}header div{max-width:1280px;margin:auto;padding:0 26px;display:flex;gap:14px;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0}h2{font-size:22px;margin:10px 0}p{margin:8px 0}button,select,input{font:inherit;border:1px solid #b5c8d0;border-radius:5px;color:#15394a;background:white;padding:7px 10px}button{cursor:pointer;font-weight:600}button:hover,button:focus{border-color:#079580;background:#e6f4f3;color:#12354a}button:disabled{opacity:.55;cursor:default}nav,.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}nav{border-bottom:1px solid #bdcdd5;margin:17px 0}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font-size:16px;padding:10px 16px}nav button.on{color:#00685e;border-color:#028476}.selected,.primary{background:#006c62;color:white;border-color:#006c62}.spread{justify-content:space-between}.panel{background:white;border:1px solid #d5e0e5;padding:16px 20px;margin-top:12px;border-radius:9px;overflow:auto}.note{font-size:14px;color:#415c6b}.title{font-size:20px;font-weight:650;flex:1;min-width:210px}.sub{color:#14645c;font-weight:600;margin:8px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #d9e3e7;padding:6px 9px;text-align:center}th{background:#e8eff2;color:#23455b;font-size:13px;font-weight:650}td:first-child,th:first-child{text-align:left;font-weight:600}tr:last-child td{border-bottom:0}td input{padding:4px 5px;width:100%}td input.v{width:29px;height:29px;text-align:center;margin:0 1px;padding:0}td input.v:nth-child(2){background:#eff6fc}.left{text-align:left}.bad{background:#fbe2d9;color:#872822}.mid{background:#fbf0ce;color:#604908}.good{background:#dcf2e9;color:#0c5944}.poss{background:#e3effb;color:#124c72}.map td{height:60px;border:3px solid white;text-align:center;font-size:15px;font-weight:650;width:16%}.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(385px,1fr));gap:22px}.grid td{padding:4px}.msg{color:#893e17}.remove{padding:1px 9px;border:none}.info{font-size:17px}.meta{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline;margin:12px 0}.meta b{font-size:21px;color:#006c62}.srow{color:#396582;font-size:13px}#msg:empty{display:none}label{white-space:nowrap}button:focus-visible,input:focus-visible{outline:2px solid #00816e}#printout{display:none}@media print{body{background:#fff;font-size:11pt}nav,button,select,#pane,.hide,#head,.bar,.note{display:none!important}#printout{display:block}.panel{overflow:visible;padding:4px;margin:6px 0;border:none}table{font-size:9pt}th,td{padding:3px}tr,h2{break-inside:avoid}h2{break-after:avoid}.maps{display:block}.map td{height:35px}main{padding:0}.page{break-before:page}}@media(max-width:620px){main{padding:10px}header div{flex-wrap:wrap;padding:0 10px}.panel{padding:10px}nav{gap:0}nav button{font-size:14px;padding:7px}.maps{display:block}.map td{font-size:12px;padding:2px}}
+
+@media screen {
+ body{font-size:16px}
+ th,.srow{font-size:14px}
+ .title{min-width:min(100%,300px)}
+ .grid th:first-child,.grid td:first-child{position:sticky;left:0;z-index:1;background:#e8eff2}
+ .panel{min-width:0}
+ .panel:has(input[data-name]) table{min-width:670px}
+ #nav button {min-height:44px}
+ }
+@media screen and (max-width:680px){
+ main{padding:10px 12px 22px}
+ header div{flex-wrap:wrap;padding:0 12px;gap:4px}
+ header h1{font-size:21px}
+ header span{font-size:14px}
+ h2{font-size:19px}
+ #head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:5px}
+ #head button{font-size:14px;line-height:1.24;padding:6px 3px}
+ #project{grid-column:1/-1;min-width:0;width:100%;font-size:16px}
+ #nav{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:9px 0}
+ #nav button{padding:8px 4px;font-size:15px}
+ #rounds{max-width:100%}
+ #rounds button,button#next,select,.bar button{font-size:15px;min-height:40px}
+ .bar{gap:7px}
+ .bar h2{flex-basis:100%}
+ .panel{padding:10px}
+ .panel:has(input[data-name]) table{min-width:0}
+ .panel:has(input[data-name]) thead{display:none}
+ .panel:has(input[data-name]) tr{display:grid;grid-template-columns:42px minmax(0,1fr) 44px;align-items:center;border-top:1px solid #d5e0e5;padding:6px 0}
+ .panel:has(input[data-name]) td{padding:3px 1px;border:none}
+ .panel:has(input[data-name]) td:nth-child(2){grid-column:1/-1;grid-row:2}
+ .panel:has(input[data-name]) td:nth-child(3){text-align:left;color:#415c6b}
+ .panel:has(input[data-name]) td:nth-child(4) button{padding:0 8px;min-height:34px;width:40px;font-size:20px}
+ .panel:has(input[data-name]) input{font-size:16px;min-width:0}
+ .grid td input.v{width:35px;height:38px;font-size:16px}
+ .maps{display:block}
+ .map td,.map th{font-size:13px;padding:3px}
+ .map td{overflow-wrap:anywhere}
+ td,th{padding:6px 7px}
+ #pane:has(.maps)>.panel>table thead{display:none}
+ #pane:has(.maps)>.panel>table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d5e0e5;padding:6px 0}
+ #pane:has(.maps)>.panel>table td{border:0;padding:4px 1px}
+ #pane:has(.maps)>.panel>table td:first-child{grid-row:1;grid-column:1;color:#006c62}
+ #pane:has(.maps)>.panel>table td:nth-child(2){grid-row:1;grid-column:1/-1;text-align:left;padding-left:34px}
+ #pane:has(.maps)>.panel>table td:nth-child(n+3)::before{display:block;color:#415c6b;font-size:13px;font-weight:400}
+ #pane:has(.maps)>.panel>table td:nth-child(3)::before{content:"Вероятность"}
+ #pane:has(.maps)>.panel>table td:nth-child(4)::before{content:"Влияние"}
+ #pane:has(.maps)>.panel>table td:nth-child(5)::before{content:"Ранг"}
+ #pane>.panel:first-child:has(+.panel)>table thead{display:none}
+ #pane>.panel:first-child:has(+.panel)>table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d5e0e5;padding:6px 0}
+ #pane>.panel:first-child:has(+.panel)>table td{border:none;text-align:left;padding:4px 0}
+ #pane>.panel:first-child:has(+.panel)>table td:nth-child(6){grid-column:1/-1;color:#006c62;font-weight:600;grid-row:1;padding-left:84px;text-align:right}
+ #pane>.panel:first-child:has(+.panel)>table td:nth-child(1){grid-column:1;grid-row:1}
+ #pane>.panel:first-child:has(+.panel)>table td:nth-child(1)::before{content:"Раунд "}
+ #pane>.panel:first-child:has(+.panel)>table td:nth-child(2)::before{content:"W = "}
+ #pane>.panel:first-child:has(+.panel)>table td:nth-child(3)::before{content:"χ² = "}
+ #pane>.panel:first-child:has(+.panel)>table td:nth-child(4)::before{content:"Макс. IQR = "}
+ #pane>.panel:first-child:has(+.panel)>table td:nth-child(5)::before{content:"IQR > 1 · "}
+}
+</style></head><body>
+<header><div><h1>Оценка проектных рисков</h1><span>Метод Дельфи &nbsp; / &nbsp; Локальный расчёт</span></div></header>
+<main><div class="bar" id="head"><input class="title" aria-label="Проект" id="project"><button id="save">Сохранить JSON</button><button id="open">Открыть файл</button><input type="file" id="file" hidden accept=".json"><button id="print">Печать отчёта</button></div>
+<p class="sub">Оценки экспертов условные, смоделированы в учебных целях.</p>
+<nav id="nav"></nav><div class="bar spread"><div id="rounds" class="bar"></div><button id="next" class="primary">Смоделировать раунд</button></div>
+<p class="msg" role="status" id="msg"></p><div id="pane"></div><div id="printout"></div>
+<p class="note">Расчёты выполняются в браузере. Введённые оценки не отправляются на сервер. Сохраните файл JSON перед закрытием страницы. После правки прежнего раунда последующие расчёты строятся заново.</p></main>
+<script>
+const example={"title":"Контрольный пример • таблица 20","names":["Контроль R1","Контроль R2","Контроль R3","Контроль R4","Контроль R5","Контроль R6","Контроль R7","Контроль R8","Контроль R9","Контроль R10","Контроль R11","Контроль R12","Контроль B1","Контроль B2"],"codes":["R1","R2","R3","R4","R5","R6","R7","R8","R9","R10","R11","R12","B1","B2"],"rounds":[[[[1,4],[4,3],[5,5],[4,4],[2,5],[5,2],[3,4]],[[1,4],[5,4],[3,4],[2,4],[3,4],[5,5],[2,3]],[[4,4],[1,5],[2,5],[1,4],[1,4],[3,5],[2,5]],[[1,5],[1,5],[1,5],[1,5],[2,5],[1,5],[1,5]],[[2,3],[3,2],[2,3],[3,3],[4,5],[1,3],[3,4]],[[2,4],[3,5],[3,5],[4,3],[2,4],[1,4],[2,4]],[[3,1],[2,1],[4,2],[4,4],[2,2],[2,2],[3,1]],[[5,3],[5,3],[4,3],[3,3],[3,4],[4,4],[4,1]],[[5,1],[4,1],[4,3],[1,2],[5,2],[5,4],[4,5]],[[2,3],[1,5],[5,3],[1,4],[3,3],[2,3],[2,4]],[[1,2],[1,2],[2,3],[1,3],[4,2],[2,1],[3,2]],[[2,2],[3,2],[1,5],[2,1],[4,3],[3,3],[4,5]],[[2,4],[2,3],[2,4],[2,4],[2,5],[1,3],[3,3]],[[2,2],[4,1],[3,4],[3,1],[2,4],[5,2],[2,2]]]]},own={"title":"SoftSimulator — тренажёр гибких навыков","names":["Ответы группы поступают одновременно","Для занятия остаётся один канал","Анализ длинной беседы замедляется","Балл не совпадает с эталоном","Сценарии сданы позже срока","Утрата части истории упражнений","Удорожание хранения записей","В разбор попадает имя участника","Обновление нарушает шкалу","Клиент откладывает оплату","Стенду не хватает памяти","Цитата расходится с репликой","Кафедра предоставляет новые ситуации","Клиент расширяет число мест"],"codes":["R1","R2","R3","R4","R5","R6","R7","R8","R9","R10","R11","R12","B1","B2"],"rounds":[[[[5,4],[3,4],[4,4],[2,4],[4,5],[5,3],[4,3]],[[2,4],[5,4],[4,4],[3,4],[2,3],[2,5],[3,5]],[[2,5],[4,5],[3,5],[1,5],[3,4],[2,4],[1,5]],[[4,4],[3,4],[2,3],[1,3],[3,2],[3,3],[2,3]],[[3,2],[2,2],[3,3],[4,3],[2,3],[3,4],[1,3]],[[2,3],[2,4],[3,4],[1,4],[2,5],[1,5],[2,4]],[[2,2],[2,1],[3,2],[1,2],[2,3],[3,1],[1,2]],[[2,4],[1,5],[2,5],[1,5],[1,5],[1,4],[1,5]],[[3,2],[4,2],[2,3],[3,3],[3,4],[2,2],[4,2]],[[2,2],[3,2],[1,3],[2,3],[1,2],[5,4],[4,3]],[[1,3],[2,2],[1,2],[3,1],[2,2],[2,1],[1,2]],[[3,3],[2,3],[2,4],[4,4],[2,3],[1,3],[2,2]],[[3,3],[2,4],[3,4],[3,2],[4,3],[2,2],[2,3]],[[3,2],[2,2],[4,2],[2,2],[3,1],[4,3],[3,3]]],[[[4,4],[4,4],[4,4],[3,4],[4,4],[4,4],[4,4]],[[2,4],[4,4],[3,4],[3,4],[2,4],[2,4],[3,4]],[[2,5],[3,5],[3,5],[2,5],[3,5],[2,5],[2,5]],[[3,3],[3,3],[2,3],[2,3],[3,3],[3,3],[2,3]],[[3,3],[2,3],[3,3],[3,3],[2,3],[3,3],[2,3]],[[2,4],[2,4],[2,4],[2,4],[2,4],[2,4],[2,4]],[[2,2],[2,2],[2,2],[2,2],[2,2],[2,2],[2,2]],[[1,5],[1,5],[1,5],[1,5],[1,5],[1,5],[1,5]],[[3,2],[3,2],[3,3],[3,3],[3,3],[3,2],[3,2]],[[2,2],[3,2],[2,3],[2,3],[2,2],[4,3],[3,3]],[[1,2],[2,2],[1,2],[2,2],[2,2],[2,2],[1,2]],[[2,3],[2,3],[2,3],[3,3],[2,3],[2,3],[2,3]],[[3,3],[2,3],[3,3],[3,3],[3,3],[2,3],[2,3]],[[3,2],[3,2],[3,2],[3,2],[3,2],[3,2],[3,2]]]]};
+const P=[0,.1,.3,.5,.7,.9], I=[0,.05,.1,.2,.4,.8],sum=a=>a.reduce((s,x)=>s+x,0);
+function stat(a){
+ let b=a.slice().sort((x,y)=>x-y),q=x=>{let i=x*(b.length-1),j=Math.floor(i);return b[j]+(i-j)*(b[Math.ceil(i)]-b[j])};
+ return [q(.25),q(.5),q(.75),q(.75)-q(.25)]
+}
+function calc(A){
+ let n=A.length,m=A[0].length,ranks=Array(n).fill(0),T=0;
+ for(let j=0;j<m;j++){let col=A.map(r=>Math.round(P[r[j][0]]*I[r[j][1]]*1e6));
+ col.forEach((v,i)=>{let k=col.filter(x=>x===v).length;ranks[i]+=col.filter(x=>x<v).length+(k+1)/2;T+=k*k-1})}
+ let D=m*m*(n**3-n)-m*T,S=sum(ranks.map(r=>(r-m*(n+1)/2)**2)),W=D?12*S/D:null,chi=W===null?null:m*(n-1)*W;
+ let rows=A.map(a=>{let q=[0,1].map(k=>stat(a.map(x=>x[k]))),p=Math.round(q[0][1]),i=Math.round(q[1][1]),rank=Number((P[p]*I[i]).toFixed(4));return {q,p,i,rank}});
+ let gaps=rows.flatMap(r=>r.q.map(v=>v[3])),max=Math.max(...gaps),bad=gaps.filter(v=>v>1).length;
+ return {rows,W,chi,max,bad,ok:W!==null&&W>=.7&&bad===0}
+}
+function advance(A){
+ let {rows}=calc(A);
+ return A.map((a,i)=>a.map(pair=>pair.map((v,k)=>{let [l,x,h]=rows[i].q[k];return v<l||v>h||Math.abs(x-v)>1?v+Math.sign(x-v):v})))
+}
+
+let D=structuredClone(own),r=1,tab=0;
+const $=id=>document.getElementById(id),esc=v=>String(v).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';'),fmt=(x,n=2)=>x==null?'—':Number(x.toFixed(n)).toString().replace('.',','),A=()=>D.rounds[r],m=()=>A()[0].length;
+const table=(heads,rows,cls='')=>'<table class="'+cls+'"><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const grp=x=>x>.15?'bad':x>=.06?'mid':'good',isB=i=>D.codes[i].startsWith('B'),status=(z,j)=>j>0&&z.ok?'Согласовано':j===0?'Нужен второй раунд':'Требуется обсуждение';
+function summarize(){
+return table(['Раунд','W Кендалла','χ²','Макс. IQR','IQR > 1','Вывод'],D.rounds.map((a,i)=>{let z=calc(a);return [i+1,fmt(z.W,3),fmt(z.chi),fmt(z.max),z.bad,status(z,i)]}))}
+function param(){return '<div class="panel"><div class="bar spread"><h2>Параметры проекта</h2><label>Экспертов <select id="count">'+Array.from({length:33},(_,i)=>'<option '+(i+5===m()?'selected':'')+'>'+(i+5)+'</option>').join('')+'</select></label><button id="add">+ Угроза</button><button id="opp">+ Возможность</button><button id="sample">Контрольный пример</button><button id="reset">SoftSimulator</button></div><p class="note">Выберите от 5 до 37 экспертов. Изменение состава начинает расчёт с первого раунда.</p>'+
+table(['Код','Событие','Тип',''],D.names.map((n,i)=>[D.codes[i],'<input data-name="'+i+'" aria-label="Событие '+D.codes[i]+'" value="'+esc(n)+'">',isB(i)?'Возможность':'Угроза','<button class="remove" data-del="'+i+'" aria-label="Удалить '+D.codes[i]+'">×</button>']))+'</div>'}
+function marks(a,print=false){return table(['Код',...a[0].map((x,i)=>'Э'+(i+1)), 'Уровни P / I'],a.map((row,i)=>[D.codes[i],...row.map((pair,j)=>print?pair.join(' / '):'<span style="display:inline-flex">'+pair.map((v,k)=>'<input class="v" inputmode="numeric" data-pos="'+[i,j,k].join('-')+'" aria-label="'+D.codes[i]+' эксперт '+(j+1)+' '+(k?'влияние':'вероятность')+'" value="'+v+'">').join('')+'</span>'),'<span id="lev'+i+'">'+calc(a).rows[i].p+' / '+calc(a).rows[i].i+'</span>']),'grid')}
+function stats(z){return table(['Код','Q1','Me','Q3','IQR','Q1','Me','Q3','IQR','P','I','Ранг'],z.rows.map(({q,p,i,rank},j)=>[D.codes[j],...q.flat().map((x,k)=>k%4===3&&x>1?'<b class="bad">'+fmt(x)+'</b>':fmt(x)),fmt(P[p]),fmt(I[i]),'<b class="'+(isB(j)?'poss':grp(rank))+'">'+fmt(rank,4)+'</b>']))}
+function results(z){return '<div class="panel"><h2>Согласованность экспертов</h2>'+summarize()+'<p class="note">После двух раундов нужны W ≥ 0,70 и все IQR ≤ 1. При сплошных совпадениях мест W не определён. χ² = m × (n − 1) × W.</p></div><div class="panel"><h2>Квартили и итоговый ранг</h2><p>Первые четыре столбца после кода — вероятность, следующие четыре — влияние.</p>'+stats(z)+'</div>'}
+function maps(z){
+let top=z.rows.map((v,j)=>({...v,j})).filter(x=>!isB(x.j)).sort((a,b)=>b.rank-a.rank).slice(0,3);
+return '<div class="panel"><h2>Три главные угрозы</h2>'+table(['Код','Событие','Вероятность','Влияние','Ранг'],top.map(v=>[D.codes[v.j],esc(D.names[v.j]),fmt(P[v.p]),fmt(I[v.i]),'<b>'+fmt(v.rank,4)+'</b>']))+'</div><div class="maps">'+[false,true].map(b=>'<div class="panel"><h2>'+(b?'Возможности':'Угрозы')+'</h2><p>По вертикали — вероятность, по горизонтали — влияние.</p><table class="map"><tr><th>P / I</th>'+I.slice(1).map(x=>'<th>'+fmt(x)+'</th>').join('')+'</tr>'+[5,4,3,2,1].map(p=>'<tr><td>'+fmt(P[p])+'</td>'+[1,2,3,4,5].map(i=>'<td class="'+(b?'poss':grp(+(P[p]*I[i]).toFixed(4)))+'">'+D.codes.filter((code,j)=>isB(j)===b&&z.rows[j].p===p&&z.rows[j].i===i).join(', ')+'</td>').join('')+'</tr>').join('')+'</table></div>').join('')+'</div><p>Опасные угрозы — выше 0,15. Средние — от 0,06 до 0,15 включительно. Незначительные — ниже 0,06.</p>'}
+function render(){
+$('project').value=D.title;$('nav').innerHTML=['1. Проект','2. Оценки','3. Сводка','4. Матрицы'].map((v,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'on':'')+'">'+v+'</button>').join('');
+$('rounds').innerHTML=D.rounds.map((_,i)=>'<button data-r="'+i+'" class="'+(r===i?'selected':'')+'">Раунд '+(i+1)+'</button>').join('')+'<span class="note">'+D.names.length+' событий, '+m()+' экспертов</span>';
+$('next').disabled=r!==D.rounds.length-1||r>=9;
+const z=calc(A());$('pane').innerHTML=[param,()=>'<div class="panel"><h2>Индивидуальные оценки</h2><p>В каждой паре слева вероятность, справа влияние. Введите целое число от 1 до 5.</p>'+marks(A())+'</div>',()=>results(z),()=>maps(z)][tab]();
+}
+function reset(d,t=0){D=structuredClone(d);tab=t;r=D.rounds.length-1;render()}
+function restart(){if(D.rounds.length>1&&!confirm('Изменится состав группы или рисков. Оставить только первый раунд?'))return false;D.rounds.length=1;r=0;return true}
+document.addEventListener('click',e=>{
+ const b=e.target;if(b.tagName!=='BUTTON')return;let v=b.dataset;$('msg').textContent='';
+ if(v.tab!=null)tab=+v.tab;else if(v.r!=null)r=+v.r;
+ else if(b.id==='next'){D.rounds.push(advance(A()));r++;tab=2}
+ else if(b.id==='sample'||b.id==='reset'){if(confirm('Заменить текущие данные выбранным набором?'))reset(b.id==='sample'?example:own,2);return}
+ else if(b.id==='add'||b.id==='opp'){if(!restart())return;let letter=b.id==='add'?'R':'B',num=1;while(D.codes.includes(letter+num))num++;let count=m();D.names.push('Новое событие');D.codes.push(letter+num);A().push(Array.from({length:count},()=>[3,3]))}
+ else if(v.del!=null){if(D.names.length<=2)return alert('Оставьте минимум два события.');if(!restart())return;[D.names,D.codes,A()].forEach(a=>a.splice(+v.del,1))}
+ else if(b.id==='save'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='Дельфи.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);return}
+ else if(b.id==='open')return $('file').click();
+ else if(b.id==='print'){$('printout').innerHTML='<h2>'+esc(D.title)+'</h2>'+summarize()+table(['Код','Событие'],D.names.map((n,j)=>[D.codes[j],esc(n)]))+D.rounds.map((a,j)=>'<h2 class="page">Раунд '+(j+1)+'. Вероятность и влияние</h2>'+marks(a,true)+'<p>Квартили вероятности, затем влияния</p>'+stats(calc(a))).join('')+maps(calc(D.rounds.at(-1)));return window.print()}
+ else return;render()
+});
+$('project').oninput=e=>D.title=e.target.value;
+$('pane').onchange=e=>{let b=e.target,v=b.dataset;
+ if(b.id==='count'){if(restart())for(let row of A()){while(row.length<+b.value)row.push([3,3]);row.length=+b.value}render()}
+ if(v.name!=null)D.names[+v.name]=b.value;
+ if(v.pos){let [i,j,k]=v.pos.split('-').map(Number),x=A()[i][j];if(!/^[1-5]$/.test(b.value)){b.value=x[k];$('msg').textContent='Допустимы только целые числа от 1 до 5. Прежняя оценка сохранена.';return}
+ x[k]=+b.value;for(let n=r+1;n<D.rounds.length;n++)D.rounds[n]=advance(D.rounds[n-1]);let a=calc(A()).rows[i];$('lev'+i).textContent=a.p+' / '+a.i;$('msg').textContent=''}}
+$('file').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;if(file.size>3000000)throw 0;let d=JSON.parse(await file.text()),n=d.names.length,k=d.rounds[0][0].length;
+ if(typeof d.title!=='string'||!Array.isArray(d.names)||n<2||n>500||!d.names.every(v=>typeof v==='string')||!Array.isArray(d.codes)||d.codes.length!==n||new Set(d.codes).size!==n||!d.codes.every(v=>typeof v==='string'&&/^[RB][1-9][0-9]*$/.test(v))||k<5||k>37||d.rounds.length>10||!d.rounds.every(a=>a.length===n&&a.every(row=>row.length===k&&row.every(pair=>pair.length===2&&pair.every(v=>Number.isInteger(v)&&v>=1&&v<=5)))))throw 0;reset(d,2);$('msg').textContent='Данные восстановлены.'}catch{$('msg').textContent='Файл не соответствует формату калькулятора.'}finally{e.target.value=''}};
+render();
+</script></body></html>
